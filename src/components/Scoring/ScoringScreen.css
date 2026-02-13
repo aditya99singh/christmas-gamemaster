@@ -1,0 +1,540 @@
+.scoring-screen {
+  padding: 1rem;
+  max-width: 800px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+/* Header */
+.scoring-header {
+  margin-bottom: 1.5rem;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.header-top h1 {
+  font-size: 1.5rem;
+  color: var(--color-gold);
+  margin: 0;
+}
+
+.btn-small {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+/* Score Chips */
+.score-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.score-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--card-bg);
+  padding: 0.75rem 1rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--card-shadow);
+  border-left: 4px solid var(--color-green);
+}
+
+.score-chip-team-1 { border-left-color: #228B22; }
+.score-chip-team-2 { border-left-color: #B22222; }
+.score-chip-team-3 { border-left-color: #006400; }
+.score-chip-team-4 { border-left-color: #4682B4; }
+
+.chip-emoji {
+  font-size: 1.5rem;
+}
+
+.chip-name {
+  color: var(--color-cream);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.chip-score {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--color-gold);
+  margin-left: 0.5rem;
+}
+
+.chip-score.editable {
+  cursor: pointer;
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.chip-score.editable:hover {
+  background: rgba(255, 215, 0, 0.2);
+}
+
+.score-edit-input {
+  width: 60px;
+  font-size: 1.3rem;
+  font-weight: bold;
+  text-align: center;
+  padding: 0.2rem;
+  border: 2px solid var(--color-gold);
+  border-radius: 4px;
+  background: white;
+  color: #333;
+}
+
+/* Games List */
+.games-list {
+  margin-bottom: 2rem;
+}
+
+.games-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.games-header h2 {
+  color: var(--color-gold);
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+/* Game Card */
+.game-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.game-card:hover {
+  transform: translateX(4px);
+}
+
+.game-card.completed {
+  opacity: 0.85;
+  border-left: 4px solid var(--color-green);
+}
+
+.game-card-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.game-number {
+  width: 28px;
+  height: 28px;
+  background: var(--color-green);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.game-icon {
+  font-size: 1.5rem;
+}
+
+.game-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.game-name {
+  color: var(--color-cream);
+  font-size: 1rem;
+  margin: 0;
+  font-weight: 500;
+}
+
+.game-type {
+  color: var(--color-cream);
+  opacity: 0.7;
+  font-size: 0.8rem;
+}
+
+.game-card-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.game-status {
+  font-size: 0.8rem;
+  color: var(--color-cream);
+  opacity: 0.7;
+}
+
+.game-status.completed {
+  color: var(--color-green);
+  opacity: 1;
+}
+
+.game-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Tiebreaker Section */
+.tiebreaker-section {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 2px dashed rgba(255, 215, 0, 0.3);
+}
+
+.tiebreaker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.tiebreaker-header h3 {
+  color: var(--color-gold);
+  margin: 0;
+}
+
+.tiebreaker-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-cream);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.tiebreaker-toggle input {
+  accent-color: var(--color-gold);
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.modal {
+  background: linear-gradient(180deg, #1a3a1a 0%, #0d1f0d 100%);
+  border-radius: var(--border-radius);
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.modal-large {
+  max-width: 700px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-header h2 {
+  color: var(--color-gold);
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.modal-close {
+  background: transparent;
+  border: none;
+  color: var(--color-cream);
+  font-size: 1.5rem;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.modal-close:hover {
+  opacity: 1;
+}
+
+.modal-body {
+  padding: 1.5rem;
+}
+
+.modal-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+/* Score Modal Specific */
+.caller-mode-section {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.btn-caller {
+  background: linear-gradient(135deg, var(--color-gold), #B8860B);
+  color: #1a1a2e;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.btn-caller:hover {
+  transform: scale(1.05);
+}
+
+.score-section {
+  margin-bottom: 1.5rem;
+}
+
+.score-section label {
+  display: block;
+  color: var(--color-cream);
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+}
+
+.team-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.team-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid transparent;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+}
+
+.team-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.team-btn.selected {
+  border-color: var(--color-gold);
+  background: rgba(255, 215, 0, 0.1);
+}
+
+.team-btn-emoji {
+  font-size: 1.5rem;
+}
+
+.team-btn-name {
+  flex: 1;
+  color: var(--color-cream);
+  font-weight: 500;
+}
+
+.team-btn-points {
+  color: var(--color-gold);
+  font-weight: bold;
+}
+
+.player-select,
+.bonus-select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--color-green);
+  border-radius: var(--border-radius);
+  background: white;
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.bonus-section {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.bonus-section label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.bonus-label {
+  color: var(--color-gold);
+  font-weight: 500;
+}
+
+.bonus-desc {
+  color: var(--color-cream);
+  opacity: 0.7;
+  font-size: 0.85rem;
+}
+
+/* Custom Game Badge */
+.custom-badge {
+  font-size: 0.65rem;
+  background: var(--color-gold);
+  color: var(--color-dark-green);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  margin-left: 0.5rem;
+  font-weight: bold;
+  vertical-align: middle;
+}
+
+/* Remove Game Button */
+.btn-remove-game {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  color: var(--color-cream);
+  opacity: 0.5;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  transition: all 0.2s;
+}
+
+.btn-remove-game:hover {
+  opacity: 1;
+  background: rgba(178, 34, 34, 0.3);
+  border-color: var(--color-red);
+  color: white;
+}
+
+/* Removed Games Section */
+.removed-games-section {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.removed-toggle {
+  background: transparent;
+  border: none;
+  color: var(--color-cream);
+  opacity: 0.7;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 0.5rem 0;
+  transition: opacity 0.2s;
+}
+
+.removed-toggle:hover {
+  opacity: 1;
+}
+
+.removed-games-list {
+  margin-top: 0.75rem;
+}
+
+.removed-game-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--border-radius);
+  margin-bottom: 0.5rem;
+  color: var(--color-cream);
+  opacity: 0.7;
+}
+
+/* Add Game Modal Form */
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  color: var(--color-cream);
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.form-input,
+.form-select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--color-green);
+  border-radius: var(--border-radius);
+  background: white;
+  font-size: 1rem;
+  color: #333;
+}
+
+.form-input:focus,
+.form-select:focus {
+  outline: none;
+  border-color: var(--color-gold);
+}
+
+.icon-input {
+  width: 80px;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .header-top h1 {
+    font-size: 1.2rem;
+  }
+
+  .score-chip {
+    flex: 1;
+    min-width: 140px;
+    justify-content: center;
+  }
+
+  .game-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .game-card-right {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
